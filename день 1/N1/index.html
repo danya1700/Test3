@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function showLink() {
+    document.getElementById("link").style.display = "block";
+}
+</script>
+
+
+
+
+<script>
+let count = 0;
+
+function clickAction() {
+    const linkBlock = document.getElementById("link");
+    const link = document.getElementById("myLink");
+    const sound = document.getElementById("clickSound");
+
+    // 🔊 звук
+    sound.currentTime = 0; // чтобы можно было спамить клики
+    sound.play();
+
+    linkBlock.style.display = "block";
+
+    count++;
+
+    let light = 80 + (count * 20);
+
+    if (light <= 255) {
+        link.style.color = `rgb(${light}, ${light}, ${light})`;
+    } else {
+        let pinkStep = count - 9;
+
+        let r = 255;
+        let g = 255 - (pinkStep * 15);
+        let b = 255 - (pinkStep * 10);
+
+        if (g < 182) g = 182;
+        if (b < 200) b = 200;
+
+        link.style.color = `rgb(${r}, ${g}, ${b})`;
+    }
+}
+</script>
+
+
+<body>
+    <audio id="clickSound" src="click2.mp3"></audio>
+
+    <h1>Привет принцесса❤️</h1>
+    
+
+    <img src="Ph1.jpg" alt="" width="200">
+
+    <p>Случнайно не себя видела?</p>
+    <p>Нажми на кнопку ниже</p>
+
+    
+<button onclick="clickAction()">Нажимай</button>
+
+<p id="link" style="display:none;">
+    <a id="myLink" href="https://vt.tiktok.com/ZSCdYP2R9/" target="_blank">
+        Теперь на меня)
+    </a>
+</p>
+
+</body>
+</html>
